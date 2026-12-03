@@ -1,0 +1,478 @@
+/* =========================================================
+   AURORA — Centre de Contrôle Aurora (CCA)
+   Couleurs relevées sur la maquette "Home Page.png"
+   ========================================================= */
+
+:root {
+    /* Fond du site (validé) + bleu nuit de la charte SOC-01 */
+    --fond: #1D1442;
+    --nuit: #16123B;
+
+    /* Charte graphique SOC-01 */
+    --violet: #7944FF;
+    --violet-bleu: #6243E5;
+    --bleu: #0467FF;
+    --rose: #FF4D9F;
+    --orange: #EE8836;
+    --cyan: #0BB4CB;
+    --creme: #F6EEDB;
+
+    /* Grain (bruit SVG) et motif d'étoiles scintillantes (logo) */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.13'/%3E%3C/svg%3E");
+    --etoiles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='%23F6EEDB' opacity='.55'%3E%3Cpath d='M44 42Q44 52 54 52Q44 52 44 62Q44 52 34 52Q44 52 44 42Z'/%3E%3Ccircle cx='210' cy='34' r='1.3'/%3E%3Ccircle cx='86' cy='160' r='1'/%3E%3Ccircle cx='22' cy='206' r='1.4'/%3E%3Ccircle cx='150' cy='84' r='.9'/%3E%3Ccircle cx='238' cy='228' r='1.1'/%3E%3C/g%3E%3Cpath fill='%230BB4CB' opacity='.6' d='M186 140Q186 147 193 147Q186 147 186 154Q186 147 179 147Q186 147 186 140Z'/%3E%3Cpath fill='%23FF4D9F' opacity='.55' d='M118 214Q118 219 123 219Q118 219 118 224Q118 219 113 219Q118 219 118 214Z'/%3E%3Cpath fill='%23EE8836' opacity='.5' d='M236 96Q236 100 240 100Q236 100 236 104Q236 100 232 100Q236 100 236 96Z'/%3E%3C/svg%3E");
+
+    /* Header / footer (dégradé magenta) */
+    --magenta-fonce: #A63267;
+    --magenta-clair: #F64A99;
+
+    /* Lignes sous le header */
+    --ligne-cyan: #64CBCF;
+    --ligne-rose: #F454A2;
+    --ligne-corail: #FE6C77;
+
+    /* Boutons (repris de img/bouton_a_propos.svg) */
+    --btn-rose: #FF4D9F;
+    --btn-jaune: #FFBF18;
+    --btn-bord: #477BCB;
+    --btn-filet: #F6EEDB;
+
+    /* Emplacements réservés (placeholders de la maquette) */
+    --gris-fonce: #807E7E;
+    --gris-clair: #D9D9D9;
+    --portrait: #F00000;
+
+    --texte: #FFFFFF;
+    --texte-carte: #1E1E1E;
+
+    --police-texte: "Saira", "Segoe UI", system-ui, sans-serif;
+    --police-titre: "Orbitron", "Saira", "Segoe UI", sans-serif;
+    --police-display: "Rubik", "Arial Black", "Segoe UI", sans-serif;
+
+    --largeur-max: 1280px;
+    --marge: 20px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--fond);
+    /* Grain + étoiles + halos colorés de la charte, sur un dégradé nuit */
+    background-image:
+        var(--grain),
+        var(--etoiles),
+        var(--etoiles),
+        radial-gradient(ellipse 60% 35% at 10% 12%, rgba(121, 68, 255, 0.35), transparent 70%),
+        radial-gradient(ellipse 50% 30% at 92% 38%, rgba(11, 180, 203, 0.18), transparent 70%),
+        radial-gradient(ellipse 55% 30% at 15% 68%, rgba(255, 77, 159, 0.18), transparent 70%),
+        radial-gradient(ellipse 50% 25% at 85% 92%, rgba(4, 103, 255, 0.22), transparent 70%),
+        linear-gradient(to bottom, var(--fond), var(--nuit));
+    /* Deux couches d'étoiles à des tailles/décalages différents pour
+       casser l'effet de quadrillage */
+    background-size: 220px 220px, 260px 260px, 430px 430px, auto, auto, auto, auto, auto;
+    background-position: 0 0, 0 0, 137px 211px, 0 0, 0 0, 0 0, 0 0, 0 0;
+    background-repeat: repeat, repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    color: var(--texte);
+    font-family: var(--police-texte);
+    line-height: 1.5;
+}
+
+main {
+    flex: 1;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ---------- Logo ----------
+   Le PNG du logo est en portrait avec beaucoup de vide autour :
+   on le recadre sur le cercle pour qu'il occupe tout son cadre carré. */
+.logo-cadre {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    aspect-ratio: 1;
+    overflow: hidden;
+}
+
+.logo-cadre img {
+    position: absolute;
+    left: -33%;
+    top: -58.4%;
+    width: 173.2%;
+    max-width: none;
+}
+
+/* ---------- Header ---------- */
+.header {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 5vw, 4.5rem);
+    padding: 10px var(--marge);
+    min-height: 120px;
+    background: var(--grain), linear-gradient(
+        to bottom,
+        var(--magenta-fonce) 0%,
+        var(--magenta-clair) 50%,
+        var(--magenta-fonce) 100%
+    );
+}
+
+.logo-header {
+    width: 100px;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem clamp(1rem, 3vw, 2.5rem);
+}
+
+/* Trois filets colorés sous le header */
+.header-lignes {
+    height: 18px;
+    background: linear-gradient(
+        to bottom,
+        var(--ligne-cyan) 0 33.33%,
+        var(--ligne-rose) 33.33% 66.66%,
+        var(--ligne-corail) 66.66% 100%
+    );
+}
+
+/* ---------- Boutons pilule ---------- */
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 0.6rem 1.6rem;
+    border: 3px solid var(--btn-bord);
+    border-radius: 999px;
+    background: linear-gradient(
+        to bottom,
+        var(--btn-rose) 0%,
+        var(--btn-jaune) 51%,
+        var(--btn-rose) 100%
+    );
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    color: var(--texte);
+    font-family: var(--police-display);
+    font-weight: 800;
+    font-size: 1rem;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    text-shadow: 0 1px 2px rgba(120, 30, 70, 0.6);
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+/* Filet crème intérieur */
+.btn::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 3px solid var(--btn-filet);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.btn:hover,
+.btn:focus-visible {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--ligne-cyan);
+    outline-offset: 3px;
+}
+
+/* ---------- Conteneur commun des sections ---------- */
+.hero,
+.apropos,
+.heros {
+    width: 100%;
+    max-width: var(--largeur-max);
+    margin-inline: auto;
+    padding-inline: var(--marge);
+}
+
+/* ---------- Héro ---------- */
+.hero {
+    padding-top: clamp(4rem, 8vw, 110px);
+}
+
+.hero-bande {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: clamp(200px, 25vw, 320px);
+    background: var(--gris-clair);
+}
+
+.hero-rect {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(51%, 640px);
+    height: calc(100% + 72px);
+    background: var(--gris-fonce);
+}
+
+/* ---------- C'est quoi Aurora ? ---------- */
+.apropos {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 2rem 1.5rem;
+    margin-top: clamp(4rem, 9vw, 130px);
+}
+
+.apropos h2 {
+    margin: 0 0 1.5rem;
+    font-weight: 400;
+    font-size: clamp(1.5rem, 1rem + 1.4vw, 2.2rem);
+    line-height: 1.2;
+}
+
+.apropos p {
+    margin: 0;
+    font-size: clamp(1.05rem, 0.8rem + 1vw, 1.6rem);
+    line-height: 1.55;
+}
+
+.apropos-rect {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: var(--gris-fonce);
+}
+
+/* ---------- Nos héros ---------- */
+.heros {
+    margin-top: clamp(5rem, 12vw, 170px);
+    padding-bottom: clamp(5rem, 10vw, 150px);
+}
+
+.heros h2 {
+    margin: 0 0 clamp(2rem, 4vw, 3.5rem);
+    font-family: var(--police-titre);
+    font-weight: 500;
+    font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem);
+    letter-spacing: 0.06em;
+    text-align: center;
+}
+
+.heros-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 70px 45px;
+    max-width: 815px;
+    margin-inline: auto;
+    padding: 32px 45px;
+    /* Panneau nuit avec bordure en dégradé violet → rose → cyan */
+    border: 3px solid transparent;
+    border-radius: 28px;
+    background:
+        var(--grain) padding-box,
+        linear-gradient(160deg, rgba(121, 68, 255, 0.22), rgba(22, 18, 59, 0.9) 45%, rgba(255, 77, 159, 0.16)) padding-box,
+        linear-gradient(var(--nuit), var(--nuit)) padding-box,
+        linear-gradient(135deg, var(--violet), var(--rose), var(--cyan)) border-box;
+    box-shadow: 0 0 40px rgba(121, 68, 255, 0.25);
+}
+
+/* Toutes les cartes ont la même taille ; le texte est centré dans un
+   espace de hauteur fixe sous la photo, quelle que soit sa longueur. */
+.carte {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 28px 10px;
+    border-radius: 18px;
+    background: var(--creme);
+    box-shadow: 0 6px 0 var(--violet-bleu), 0 10px 22px rgba(0, 0, 0, 0.35);
+}
+
+.portrait {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    /* Cadre en dégradé de la charte ; le fond est un emplacement
+       réservé, recouvert par la photo dès qu'un <img> est ajouté. */
+    border: 3px solid transparent;
+    border-radius: 12px;
+    background:
+        linear-gradient(160deg, var(--violet), var(--rose)) padding-box,
+        linear-gradient(135deg, var(--bleu), var(--rose), var(--orange)) border-box;
+    transform-origin: center bottom;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Prêt pour les vraies photos : <img> dans .portrait */
+.portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Survol : le portrait grossit légèrement */
+@media (hover: hover) {
+    .carte:hover .portrait {
+        transform: scale(1.07);
+        box-shadow: 0 10px 24px rgba(121, 68, 255, 0.45), 0 0 18px rgba(255, 77, 159, 0.35);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portrait {
+        transition: none;
+    }
+}
+
+.carte p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 5.6em; /* 4 lignes : même hauteur pour toutes les cartes */
+    margin: 0;
+    color: var(--nuit);
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding: clamp(2rem, 4vw, 3rem) clamp(var(--marge), 4vw, 45px);
+    background: var(--grain), linear-gradient(
+        to bottom,
+        #9D2F61 0%,
+        var(--magenta-clair) 50%,
+        #9D2F61 100%
+    );
+}
+
+.logo-footer {
+    width: clamp(160px, 30vw, 390px);
+}
+
+.footer-credits {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    font-family: var(--police-display);
+    font-weight: 800;
+    font-size: clamp(1rem, 0.8rem + 0.6vw, 1.3rem);
+    line-height: 1.35;
+    text-align: center;
+    color: #FFF3F9;
+    text-shadow: 0 1px 2px rgba(80, 10, 45, 0.45);
+}
+
+.footer-equipe {
+    margin: 0;
+}
+
+.footer-noms {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+/* Tablette */
+@media (max-width: 900px) {
+    .header {
+        flex-direction: column;
+        gap: 1rem;
+        padding-block: 1rem;
+    }
+
+    .nav {
+        justify-content: center;
+    }
+
+    .apropos {
+        grid-template-columns: 1fr;
+    }
+
+    .apropos-rect {
+        max-width: 560px;
+        justify-self: center;
+    }
+
+    .heros-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 560px;
+        gap: 40px 32px;
+        padding: 32px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+    .logo-header {
+        width: 80px;
+    }
+
+    .nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        width: 100%;
+    }
+
+    .btn {
+        min-height: 48px;
+        padding-inline: 1rem;
+        font-size: 0.85rem;
+    }
+
+    .hero-bande {
+        height: 180px;
+    }
+
+    .hero-rect {
+        width: 70%;
+        height: calc(100% + 40px);
+    }
+
+    .heros-grid {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+        gap: 28px;
+        padding: 24px;
+    }
+
+    .footer {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+}
