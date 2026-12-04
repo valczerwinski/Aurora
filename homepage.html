@@ -12,14 +12,27 @@
 <body>
     <div id="header-slot"></div>
     <script src="js/load-header.js" defer></script>
+    <script src="js/carrousel.js" defer></script>
 
     <main>
-        <section class="hero">
-            <div class="hero-bande">
-                <div class="hero-rect">
-                    <a class="btn" href="pages/Galerie_photos.html">Galerie Photos</a>
+        <section class="hero" aria-roledescription="carrousel" aria-label="Galerie de la mission">
+            <div class="carrousel" data-carrousel>
+                <div class="carrousel-piste">
+                    <figure class="slide">
+                        <img src="img/carrousel/visualisation-signal.jpg" alt="Visualisation des données du signal : signal anormal détecté dans la vallée d'Aurelia, secteur 7" width="1600" height="900">
+                    </figure>
+                    <figure class="slide">
+                        <img src="img/carrousel/premier-contact.jpg" alt="Affiche « Premier contact » : une main d'astronaute tendue vers Kepler-452c" width="1280" height="1600" loading="lazy">
+                    </figure>
+                    <figure class="slide">
+                        <img src="img/carrousel/cartographie-signal.jpg" alt="Cartographie du signal : carte de la vallée d'Aurelia et fiche du signal non identifié" width="1600" height="900" loading="lazy">
+                    </figure>
                 </div>
+                <button class="carrousel-fleche carrousel-prec" type="button" aria-label="Image précédente">&#8249;</button>
+                <button class="carrousel-fleche carrousel-suiv" type="button" aria-label="Image suivante">&#8250;</button>
+                <a class="btn carrousel-btn" href="pages/Galerie_photos.html">Galerie Photos</a>
             </div>
+            <div class="carrousel-points" aria-label="Choisir une image"></div>
         </section>
 
         <section class="apropos" id="apropos">
@@ -30,18 +43,20 @@
                     de Contrôle Aurora (CCA), notre cellule de communication vous fait vivre chaque événement de cette mission historique, en temps réel.
                 </p>
             </div>
-            <div class="apropos-rect"></div>
+            <div class="apropos-rect">
+                <img src="img/carrousel/premier-contact.jpg" alt="Illustration « Premier contact » : une main d'astronaute tendue vers la planète Kepler-452c" width="1280" height="1600" loading="lazy">
+            </div>
         </section>
 
         <section class="heros" id="heros">
             <h2>NOS HEROS</h2>
             <div class="heros-grid">
-                <div class="carte"><div class="portrait"></div><p>“If im gonna die, i want to die historic on the spaceroad”</p></div>
-                <div class="carte"><div class="portrait"></div><p>“見て、打ち勝った”</p></div>
-                <div class="carte"><div class="portrait"></div><p>“Impossible n’est pas humain”</p></div>
-                <div class="carte"><div class="portrait"></div><p>“Поїхали!”</p></div>
-                <div class="carte"><div class="portrait"></div><p>“Die Erde ist die Wiege der Menschheit, aber man kann nicht ewig in einer Wiege leben.”</p></div>
-                <div class="carte"><div class="portrait"></div><p>“Cuivanen ar hirnen im sinomë”</p></div>
+                <div class="carte"><div class="portrait"><img src="img/equipage/heros-1.jpg" alt="Portrait du héros n°1" width="680" height="600" loading="lazy"></div><p>“If im gonna die, i want to die historic on the spaceroad”</p></div>
+                <div class="carte"><div class="portrait"><img src="img/equipage/heros-2.jpg" alt="Portrait du héros n°2" width="676" height="600" loading="lazy"></div><p>“見て、打ち勝った”</p></div>
+                <div class="carte"><div class="portrait"><img src="img/equipage/heros-3.jpg" alt="Portrait du héros n°3" width="675" height="600" loading="lazy"></div><p>“Impossible n’est pas humain”</p></div>
+                <div class="carte"><div class="portrait"><img src="img/equipage/heros-4.jpg" alt="Portrait du héros n°4" width="675" height="600" loading="lazy"></div><p>“Поїхали!”</p></div>
+                <div class="carte"><div class="portrait"><img src="img/equipage/heros-5.jpg" alt="Portrait du héros n°5" width="675" height="600" loading="lazy"></div><p>“Die Erde ist die Wiege der Menschheit, aber man kann nicht ewig in einer Wiege leben.”</p></div>
+                <div class="carte"><div class="portrait"><img src="img/equipage/images.jpeg" alt="Portrait du héros n°6" width="415" height="739" loading="lazy"></div><p>“Cuivanen ar hirnen im sinomë”</p></div>
             </div>
         </section>
     </main>
